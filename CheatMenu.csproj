@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <AssemblyName>CheatMenu</AssemblyName>
+        <Product>Cheat Menu</Product>
+		<RootNamespace>CheatMenu</RootNamespace>
+		<Version>0.0.1</Version>
+		
+		<ExportLocation1>G:\SteamLibrary\steamapps\common\PEAK\BepInEx\plugins\Huskslay - Peak Cheat Menu</ExportLocation1>
+		<ExportLocation2>G:\SteamLibrary\steamapps\common\Hollow Knight Silksong\BepInEx\plugins\Huskslay - Silksong Cheat Menu</ExportLocation2>
+		<ExportLocation3>G:\SteamLibrary\steamapps\common\Constance\BepInEx\plugins\Huskslay - Randomizer</ExportLocation3>
+	</PropertyGroup>
+	
+	<PropertyGroup>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<LangVersion>latest</LangVersion>
+		<RestoreAdditionalProjectSources>
+			https://api.nuget.org/v3/index.json;
+			https://nuget.bepinex.dev/v3/index.json;
+			https://nuget.samboy.dev/v3/index.json
+		</RestoreAdditionalProjectSources>
+	</PropertyGroup>
+	
+	<ItemGroup>
+	  <Compile Remove="C:\Users\Nelso\.nuget\packages\bepinex.assemblypublicizer.msbuild\0.4.2\contentFiles\cs\any\IgnoresAccessChecksToAttribute.cs" />
+	</ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+        <PackageReference Include="BepInEx.Core" Version="5.*" />
+        <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
+        <PackageReference Include="UnityEngine.Modules" Version="6000.0.50" IncludeAssets="compile" />
+    </ItemGroup>
+  
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
+		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+    </ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Copy SourceFiles="bin\Debug\$(TargetFramework)\$(AssemblyName).dll" DestinationFolder="$(ExportLocation1)\" />
+		<Copy SourceFiles="bin\Debug\$(TargetFramework)\$(AssemblyName).dll" DestinationFolder="$(ExportLocation2)\" />
+		<Copy SourceFiles="bin\Debug\$(TargetFramework)\$(AssemblyName).dll" DestinationFolder="$(ExportLocation3)\" />
+	</Target>
+</Project>
